@@ -14,17 +14,13 @@ public class JenkinsDeprecatedReflectiveAccessInspectionTest extends BasePlatfor
     }
 
     public void testReflectiveAccessWarning() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package org.kohsuke.stapler;
 
                 public @interface DataBoundSetter {}
                 """);
 
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     @org.kohsuke.stapler.DataBoundSetter
                     private String foo1;

@@ -170,9 +170,10 @@ intellijPlatform {
 
 spotless {
     java {
-        palantirJavaFormat('2.39.0').formatJavadoc(true)
-        indentWithSpaces()
+        palantirJavaFormat().formatJavadoc(true)
         removeUnusedImports()
+
+        leadingTabsToSpaces()
         trimTrailingWhitespace()
         endWithNewline()
     }

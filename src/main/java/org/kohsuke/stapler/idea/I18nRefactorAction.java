@@ -141,7 +141,7 @@ public class I18nRefactorAction extends EditorAction {
                                     break;
                                 case ' ':
                                     if (propertyValue.length() == 0) propertyValue.append('\\');
-                                    // fall through
+                                // fall through
                                 default:
                                     propertyValue.append(ch);
                             }

@@ -14,8 +14,7 @@ public class InvalidIconSrcTest extends BasePlatformTestCase {
     }
 
     public void testInvalidIconAttribute_srcAttribute() {
-        createFile(
-                """
+        createFile("""
             <?xml version="1.0" encoding="UTF-8"?>
             <?jelly escape-by-default='true'?>
             <j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
@@ -29,8 +28,7 @@ public class InvalidIconSrcTest extends BasePlatformTestCase {
     }
 
     public void testInvalidIconAttribute_iconAttribute() {
-        createFile(
-                """
+        createFile("""
             <?xml version="1.0" encoding="UTF-8"?>
             <?jelly escape-by-default='true'?>
             <j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">

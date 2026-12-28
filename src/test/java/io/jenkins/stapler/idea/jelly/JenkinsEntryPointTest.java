@@ -24,15 +24,11 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testExtensionPointUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package hudson;
                 public interface ExtensionPoint {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo implements hudson.ExtensionPoint {}
                 """);
         List<HighlightInfo> highlightInfos = myFixture.doHighlighting(HighlightSeverity.WARNING);
@@ -49,16 +45,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testExtensionUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package hudson;
 
                 public @interface Extension {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 @hudson.Extension
                 public class Foo {}
                 """);
@@ -67,9 +59,7 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testInitializerUnused() {
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     public static void init() {
                     }
@@ -81,16 +71,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testInitializerUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package hudson.init;
 
                 public @interface Initializer {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     @hudson.init.Initializer
                     public static void init() {
@@ -102,9 +88,7 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testTerminatorUnused() {
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     public static void shutdown() {
                     }
@@ -116,16 +100,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testTerminatorUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package hudson.init;
 
                 public @interface Terminator {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     @hudson.init.Terminator
                     public static void shutdown() {
@@ -146,16 +126,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testExportedBeanUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package org.kohsuke.stapler.export;
 
                 public @interface ExportedBean {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 @org.kohsuke.stapler.export.ExportedBean
                 public class Foo {}
                 """);
@@ -164,9 +140,7 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testExportedUnused() {
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     public int bar() {
                         return 42;
@@ -179,16 +153,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testExportedUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package org.kohsuke.stapler.export;
 
                 public @interface Exported {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     @org.kohsuke.stapler.export.Exported
                     public int bar() {
@@ -201,9 +171,7 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testDataBoundSetterUnused() {
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     public void setBar(int bar) {}
                 }
@@ -214,16 +182,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testDataBoundSetterUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package org.kohsuke.stapler;
 
                 public @interface DataBoundSetter {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     @org.kohsuke.stapler.DataBoundSetter
                     public void setBar(int bar) {}
@@ -234,9 +198,7 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testDataBoundConstructorUnused() {
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     public Foo(){}
                 }
@@ -247,16 +209,12 @@ public class JenkinsEntryPointTest extends BasePlatformTestCase {
     }
 
     public void testDataBoundConstructorUsed() {
-        myFixture.configureByText(
-                "ExtensionPoint.java",
-                """
+        myFixture.configureByText("ExtensionPoint.java", """
                 package org.kohsuke.stapler;
 
                 public @interface DataBoundConstructor {}
                 """);
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     @org.kohsuke.stapler.DataBoundConstructor
                     public Foo(){}
