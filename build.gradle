@@ -51,16 +51,20 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
 }
 
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     //enable compiler warnings
     options.deprecation = true
     options.compilerArgs << "-Xlint:all"
     // write them to a file so that Warnings NG plugin can parse them.
+    def logFile = layout.buildDirectory.file("javac.log")
     doFirst {
-        logging.addStandardErrorListener({ message ->
-            file("${buildDir}/javac.log") << message
-        } as StandardOutputListener)
+        def file = logFile.get().asFile
+        file.text = "" // Clear previous log on new run
     }
+
+    logging.addStandardErrorListener({ message ->
+        logFile.get().asFile << message
+    } as StandardOutputListener)
 }
 
 intellijPlatform {
