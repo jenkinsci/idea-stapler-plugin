@@ -4,8 +4,8 @@ def gradleOptions = ['--no-daemon']
 gradleOptions += "-Dorg.gradle.internal.launcher.welcomeMessageEnabled=false"
 // more logs for troubleshooting
 gradleOptions += "--info"
-// tell gradle-intellij-plugin not to download sources
-def extraEnv = ["CI=true"]
+// any extra environment variables that might be necessary
+def extraEnv = []
 
 pipeline {
     agent none
@@ -18,7 +18,7 @@ pipeline {
                 axes {
                     axis {
                         name 'PLATFORM'
-                        values 'linux', 'windows'
+                        values 'linux', 'windows-2022'
                     }
                 }
                 agent { label "${PLATFORM}" }
@@ -29,11 +29,7 @@ pipeline {
                     stage('Build Plugin') {
                         steps {
                             script {
-                                String command = "gradlew ${gradleOptions.join ' '} check assemble"
-                                if (isUnix()) {
-                                    command = "./${command}"
-                                }
-                                infra.runWithJava(command, "17", extraEnv)
+                                infra.runWithJava(infra.gradleCommand(gradleOptions + ['check', 'assemble']), "17", extraEnv)
                             }
                         }
                         post {
@@ -45,11 +41,7 @@ pipeline {
                     stage('Verify Plugin') {
                         steps {
                             script {
-                                String command = "gradlew ${gradleOptions.join ' '} verifyPlugin"
-                                if (isUnix()) {
-                                    command = "./" + command
-                                }
-                                infra.runWithJava(command, "17", extraEnv)
+                                infra.runWithJava(infra.gradleCommand(gradleOptions + ['verifyPlugin']), "17", extraEnv)
                             }
                             archiveArtifacts artifacts: '**/build/reports/pluginVerifier/**', fingerprint: false
                             // Look for presence of compatibility warnings or problems
