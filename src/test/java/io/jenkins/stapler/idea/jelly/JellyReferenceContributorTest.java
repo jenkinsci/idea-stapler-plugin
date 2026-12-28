@@ -13,9 +13,7 @@ public class JellyReferenceContributorTest extends BasePlatformTestCase {
     }
 
     public void testReferenceAtCaret() {
-        myFixture.configureByText(
-                "Foo.java",
-                """
+        myFixture.configureByText("Foo.java", """
                 public class Foo {
                     public String getBar() {
                         return "";

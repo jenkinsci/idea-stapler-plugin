@@ -5,8 +5,8 @@ import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask
 
 plugins {
     id 'java'
-    id 'org.jetbrains.intellij.platform' version '2.11.0'
-    id 'com.diffplug.spotless' version '6.25.0'
+    id 'org.jetbrains.intellij.platform' version '2.20.1'
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 group = "org.kohsuke.stapler.idea"
@@ -170,9 +170,10 @@ intellijPlatform {
 
 spotless {
     java {
-        palantirJavaFormat('2.39.0').formatJavadoc(true)
-        indentWithSpaces()
+        palantirJavaFormat().formatJavadoc(true)
         removeUnusedImports()
+
+        leadingTabsToSpaces()
         trimTrailingWhitespace()
         endWithNewline()
     }
