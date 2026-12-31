@@ -18,7 +18,7 @@ pipeline {
                 axes {
                     axis {
                         name 'PLATFORM'
-                        values 'linux', 'windows-2022'
+                        values 'linux-amd64', 'windows-2025'
                     }
                 }
                 agent { label "${PLATFORM}" }
