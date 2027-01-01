@@ -1,20 +1,30 @@
 # Configuration for Release Drafter: https://github.com/marketplace/actions/release-drafter
 # Adopted from the https://github.com/jenkinsci/.github/blob/master/.github/release-drafter.adoc
-_extends: jenkinsci/.github
+_extends:
+  from: jenkinsci/.github
+  strategy:
+    categories: append
 # Older tags pretty much follow SemVer so reverting the version-template
 version-template: '$MAJOR.$MINOR.$PATCH'
 # let us use the version resolver
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
-version-resolver:
-  major:
-    labels:
-      - 'bump-major'
-      - 'breaking'
-  minor:
-    labels:
-      - 'bump-minor'
-  patch:
-    labels:
-      - 'bump-patch'
-  default: patch
+categories:
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'bump-major'
+        - 'breaking'
+  - type: 'version-resolver'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - 'bump-minor'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'bump-patch'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
